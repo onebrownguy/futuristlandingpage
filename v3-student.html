@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Office for the Future | Austin Community College District</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --acc-green: #005f35;
+    --acc-green-dark: #004226;
+    --acc-gold: #c8960c;
+    --acc-light: #f5f5f2;
+    --acc-border: #d5d5d0;
+    --text: #1a1a1a;
+    --text-muted: #555;
+    --link: #005f35;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    color: var(--text);
+    background: #fff;
+    line-height: 1.7;
+  }
+
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; color: var(--acc-green-dark); }
+
+  /* ── Top utility bar ── */
+  .utility-bar {
+    background: var(--acc-green-dark);
+    color: #fff;
+    font-size: 12.5px;
+    padding: 6px 0;
+  }
+  .utility-bar .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    gap: 20px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  .utility-bar a { color: #c9e8c9; font-size: 12.5px; }
+  .utility-bar a:hover { color: #fff; text-decoration: none; }
+
+  /* ── Header ── */
+  header {
+    background: var(--acc-green);
+    padding: 14px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .logo-block { display: flex; align-items: center; gap: 14px; }
+  .logo-mark {
+    width: 52px; height: 52px;
+    background: #fff;
+    border-radius: 4px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .logo-mark svg { width: 38px; height: 38px; }
+  .logo-text { color: #fff; }
+  .logo-text .college { font-family: 'Source Serif 4', serif; font-size: 20px; font-weight: 600; line-height: 1.2; }
+  .logo-text .district { font-size: 11px; letter-spacing: 0.06em; color: #a8d5a8; text-transform: uppercase; }
+
+  .header-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+  .header-nav a {
+    color: #fff;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: background .15s;
+  }
+  .header-nav a:hover { background: rgba(255,255,255,0.15); text-decoration: none; }
+  .header-nav a.cta {
+    background: var(--acc-gold);
+    border-color: var(--acc-gold);
+    color: #1a1a00;
+    font-weight: 600;
+  }
+  .header-nav a.cta:hover { background: #b5830a; }
+
+  /* ── Main nav bar ── */
+  .main-nav {
+    background: #fff;
+    border-bottom: 3px solid var(--acc-green);
+  }
+  .main-nav .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    gap: 0;
+  }
+  .main-nav a {
+    display: block;
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    transition: border-color .15s, color .15s;
+  }
+  .main-nav a:hover { color: var(--acc-green); border-color: var(--acc-green); text-decoration: none; }
+  .main-nav a.active { color: var(--acc-green); border-color: var(--acc-green); font-weight: 600; }
+
+  /* ── Breadcrumb ── */
+  .breadcrumb {
+    background: var(--acc-light);
+    border-bottom: 1px solid var(--acc-border);
+    padding: 8px 0;
+    font-size: 13px;
+  }
+  .breadcrumb .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    color: var(--text-muted);
+  }
+  .breadcrumb a { color: var(--acc-green); }
+  .breadcrumb span { margin: 0 6px; color: #aaa; }
+
+  /* ── Layout ── */
+  .page-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px 48px;
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 40px;
+    align-items: start;
+  }
+
+  /* ── Sidebar ── */
+  .sidebar { position: sticky; top: 24px; }
+  .sidebar-section { margin-bottom: 28px; }
+  .sidebar-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 0 0 6px;
+    border-bottom: 2px solid var(--acc-green);
+    margin-bottom: 4px;
+  }
+  .sidebar nav ul { list-style: none; }
+  .sidebar nav ul li a {
+    display: block;
+    padding: 7px 10px;
+    font-size: 13.5px;
+    color: var(--text);
+    border-left: 3px solid transparent;
+    transition: all .12s;
+    line-height: 1.4;
+  }
+  .sidebar nav ul li a:hover, .sidebar nav ul li a.active {
+    color: var(--acc-green);
+    border-left-color: var(--acc-green);
+    background: #f0f8f0;
+    text-decoration: none;
+  }
+  .sidebar nav ul li a.active { font-weight: 600; }
+
+  .sidebar-widget {
+    background: var(--acc-light);
+    border: 1px solid var(--acc-border);
+    border-radius: 6px;
+    padding: 16px;
+    font-size: 13.5px;
+  }
+  .sidebar-widget h4 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 15px;
+    color: var(--acc-green-dark);
+    margin-bottom: 8px;
+  }
+  .sidebar-widget ul { list-style: none; }
+  .sidebar-widget ul li a {
+    display: block;
+    padding: 4px 0;
+    font-size: 13px;
+    color: var(--link);
+    border-bottom: 1px solid var(--acc-border);
+  }
+  .sidebar-widget ul li:last-child a { border-bottom: none; }
+  .sidebar-widget p { color: var(--text-muted); font-size: 13px; margin-bottom: 10px; }
+  .sidebar-widget .btn-submit {
+    display: inline-block;
+    background: var(--acc-green);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .sidebar-widget .btn-submit:hover { background: var(--acc-green-dark); text-decoration: none; }
+
+  /* ── Main content ── */
+  main h1 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--acc-green-dark);
+    margin-bottom: 20px;
+    line-height: 1.25;
+  }
+
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: 32px;
+    align-items: start;
+    margin-bottom: 28px;
+  }
+
+  .content-text p { margin-bottom: 16px; color: #2a2a2a; }
+  .content-text a { color: var(--acc-green); text-decoration: underline; }
+
+  .dr-photo {
+    width: 100%;
+    border-radius: 6px;
+    border: 3px solid var(--acc-border);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    display: block;
+  }
+  .photo-caption {
+    font-size: 12px;
+    text-align: center;
+    color: var(--text-muted);
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  .divider { border: none; border-top: 1px solid var(--acc-border); margin: 24px 0; }
+
+  .contact-box {
+    background: var(--acc-light);
+    border-left: 4px solid var(--acc-gold);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    font-size: 14px;
+    margin: 24px 0;
+  }
+  .contact-box strong { color: var(--acc-green-dark); }
+  .contact-box a { color: var(--acc-green); }
+
+  /* ── Footer ── */
+  .footer-cta {
+    background: var(--acc-green);
+    color: #fff;
+    text-align: center;
+    padding: 36px 24px;
+  }
+  .footer-cta h2 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 26px;
+    margin-bottom: 8px;
+  }
+  .footer-cta p { opacity: 0.85; margin-bottom: 20px; font-size: 15px; }
+  .footer-cta .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .footer-cta .btn {
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-block;
+    border: 2px solid #fff;
+    color: #fff;
+    transition: all .15s;
+  }
+  .footer-cta .btn:hover { background: #fff; color: var(--acc-green); text-decoration: none; }
+  .footer-cta .btn.primary { background: var(--acc-gold); border-color: var(--acc-gold); color: #1a1a00; }
+  .footer-cta .btn.primary:hover { background: #b5830a; border-color: #b5830a; color: #fff; }
+
+  footer {
+    background: #1a1a1a;
+    color: #ccc;
+    padding: 40px 0 24px;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) 200px;
+    gap: 32px;
+  }
+  footer h4 { color: #fff; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+  footer a { color: #aaa; font-size: 13px; display: block; margin-bottom: 5px; }
+  footer a:hover { color: #fff; text-decoration: none; }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 24px auto 0;
+    padding: 16px 24px 0;
+    border-top: 1px solid #333;
+    font-size: 12px;
+    color: #777;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .footer-logo { color: #fff; font-family: 'Source Serif 4', serif; font-size: 15px; }
+
+  @media (max-width: 900px) {
+    .page-wrap { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    .content-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .header-nav { display: none; }
+  }
+
+  /* Version badge */
+  .version-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Utility Bar -->
+<div class="utility-bar">
+  <div class="inner">
+    <a href="#">Current Students</a>
+    <a href="#">Faculty &amp; Staff</a>
+    <a href="#">Business &amp; Community</a>
+    <a href="#">Jobs</a>
+    <a href="#">Course Schedule</a>
+    <a href="#">Apply to ACC</a>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="header-inner">
+    <div class="logo-block">
+      <div class="logo-mark">
+        <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="2" y="28" font-family="serif" font-size="26" font-weight="bold" fill="#005f35">A</text>
+          <text x="18" y="28" font-family="serif" font-size="26" font-weight="bold" fill="#c8960c">C</text>
+          <text x="5" y="38" font-family="serif" font-size="14" fill="#005f35">C</text>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <div class="college">Austin Community College</div>
+        <div class="district">District</div>
+      </div>
+    </div>
+    <nav class="header-nav">
+      <a href="#">Academic &amp; Career Programs</a>
+      <a href="#">Admissions</a>
+      <a href="#">Paying for College</a>
+      <a href="#">Student Support</a>
+      <a href="#">Campuses</a>
+      <a href="#">About ACC</a>
+      <a href="#" class="cta">Apply to ACC</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Main Nav -->
+<nav class="main-nav">
+  <div class="inner">
+    <a href="#" class="active">Office for the Future</a>
+    <a href="#">Shining Stars</a>
+    <a href="#">Contact Us</a>
+    <a href="#">Riverbat Experience</a>
+    <a href="#">DEC</a>
+    <a href="#">Austin AI Alliance</a>
+    <a href="#">EIA</a>
+  </div>
+</nav>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <div class="inner">
+    <a href="#">ACC Home</a><span>»</span>
+    <a href="#">offices</a><span>»</span>
+    <strong>Office for the Future</strong>
+  </div>
+</div>
+
+<!-- Page Content -->
+<div class="page-wrap">
+
+  <!-- Main -->
+  <main>
+    <div class="version-badge" style="background:#003366;">Version 3 — Student-First</div>
+
+      <h1>Office for the Future</h1>
+
+    <p style="font-size:17px; color:#2a2a2a; margin-bottom:24px; line-height:1.75;">
+      At ACC, the future isn't something that happens to our students — it's something they help build. The Office for the Future exists to make sure every student has the tools, connections, and opportunities to lead what comes next.
+    </p>
+
+    <div class="content-text">
+      <p>Whether you're exploring artificial intelligence, launching a business idea, or rethinking your career path, the Office for the Future connects you to programs, partners, and people who are shaping Austin's economy and beyond.</p>
+
+      <p>Through the <a href="#">Entrepreneurship &amp; Innovation Academy</a>, students turn ideas into ventures. Through the <a href="#">Austin AI Alliance</a>, they step into rooms where Austin's tech future is being decided. Through <a href="#">Transform_Ed</a> and the <a href="#">Riverbat Experience</a>, they benefit from an ACC that is constantly evolving to meet their needs.</p>
+
+      <p>Led by Executive Vice Chancellor <a href="#">Dr. Monique Reeves</a>, our office works across every program, campus, and community partnership with one goal in mind: making sure that an ACC education opens every door it possibly can.</p>
+
+      <p>The future is being built right now. We want ACC students building it with us.</p>
+    </div>
+
+    <hr class="divider">
+
+    <div class="contact-box">
+      <strong>For Scheduling:</strong> Email <a href="mailto:futurist@austincc.edu">futurist@austincc.edu</a> or call <a href="tel:5122237612">512-223-7612</a>
+    </div>
+  </main>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Office for the Future</div>
+      <nav>
+        <ul>
+          <li><a href="#" class="active">Office for the Future</a></li>
+          <li><a href="#">Shining Stars</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Riverbat Experience 2.0 (2024)</a></li>
+          <li><a href="#">Riverbat Experience 3.0 (2025)</a></li>
+          <li><a href="#">Digital Education Council (DEC)</a></li>
+          <li><a href="#">Digital Twin Consortium® (DTC™)</a></li>
+          <li><a href="#">Austin AI Alliance</a></li>
+          <li><a href="#">Transform_Ed</a></li>
+          <li><a href="#">Dr. Monique Reeves, EVC</a></li>
+          <li><a href="#">Meet the Team</a></li>
+          <li><a href="#">Media Coverage/Articles</a></li>
+          <li><a href="#">FutureFit Event 2023</a></li>
+          <li><a href="#">Site Map</a></li>
+          <li><a href="#">Entrepreneurship &amp; Innovation Academy (EIA)</a></li>
+          <li><a href="#">Student Success Summit 2023</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="sidebar-widget">
+      <h4>Alliance of Future Makers</h4>
+      <ul>
+        <li><a href="#">Alliance of Future Makers</a></li>
+        <li><a href="#">Fellows Track</a></li>
+        <li><a href="#">Leadership Track</a></li>
+        <li><a href="#">Alliance of Student Future Makers</a></li>
+        <li><a href="#">Future Fit Council</a></li>
+        <li><a href="#">Summit of Future Makers</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-widget" style="margin-top:16px;">
+      <h4>Speaker Request Form</h4>
+      <p>Request Executive Vice Chancellor Dr. Monique Reeves to speak at your event.</p>
+      <a href="#" class="btn-submit">Submit Request</a>
+    </div>
+  </aside>
+
+</div>
+
+<!-- Footer CTA -->
+<div class="footer-cta">
+  <h2>Start Here. Get There.</h2>
+  <p>Explore, learn, and achieve with support every step of the way.</p>
+  <div class="btn-row">
+    <a href="#" class="btn primary">Apply to ACC</a>
+    <a href="#" class="btn">Request Info</a>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h4>Resources</h4>
+      <a href="#">Contact ACC</a>
+      <a href="#">Office of the Chancellor</a>
+      <a href="#">Emergency</a>
+      <a href="#">Public Information Act</a>
+      <a href="#">Student Success Rates</a>
+      <a href="#">Report an Incident</a>
+    </div>
+    <div>
+      <h4>Academics</h4>
+      <a href="#">Accreditation</a>
+      <a href="#">ACC Bookstore</a>
+      <a href="#">Catalog</a>
+      <a href="#">Course Schedule</a>
+      <a href="#">FERPA</a>
+      <a href="#">Non-Discrimination Statement</a>
+      <a href="#">Title IX – Sexual Misconduct</a>
+    </div>
+    <div>
+      <h4>About ACC</h4>
+      <a href="#">ACC Home</a>
+      <a href="#">About ACC</a>
+      <a href="#">Mission, Vision &amp; Values</a>
+      <a href="#">Academic &amp; Career Programs</a>
+      <a href="#">Admissions</a>
+      <a href="#">Campuses</a>
+      <a href="#">Board of Trustees</a>
+    </div>
+    <div>
+      <div class="footer-logo">Austin Community<
